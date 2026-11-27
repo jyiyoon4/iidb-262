@@ -1,0 +1,17 @@
+* {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: oklch(97% 0.0025 85);
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
