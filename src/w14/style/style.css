@@ -1,0 +1,53 @@
+.wrapper {
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 2.5rem;
+}
+
+.flow > *:has(+ *) {
+  margin-block-start: 1em;
+}
+
+.button {
+  --duraition: 300ms;
+  --tFunction: cubic-bezier(0.16, 1, 0.3, 1);
+  width: fit-content;
+  background: oklch(0.45 0.2 270);
+  color: oklch(0.9 0.05 270);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-box: trim-both cap alphabetic;
+  padding: 1rem;
+  cursor: pointer;
+  user-select: none;
+
+  transform-origin: bottom center;
+  transition:
+    transform var(--duraition) var(--tFunction),
+    background var(--duraition) var(--tFunction),
+    color var(--duraition) var(--tFunction);
+
+  &:hover {
+    background: oklch(0.55 0.2 270);
+    color: oklch(0.99 0.005 270);
+    transform: scale(1.2);
+  }
+}
+
+.fadein {
+  animation-fill-mode: both;
+
+  animation: anyname linear;
+  animation-timeline: view();
+  animation-range-start: 6.25rem;
+  animation-range-end: 37.5rem;
+}
+
+@keyframes anyname {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
